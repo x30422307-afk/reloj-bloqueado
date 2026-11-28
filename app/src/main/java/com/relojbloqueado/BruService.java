@@ -80,7 +80,7 @@ public class BruService extends Service implements SensorEventListener {
             listening = true;
             armed = false;
             since = 0;
-            sm.registerListener(this, acc, SensorManager.SENSOR_DELAY_NORMAL, 1000000);
+            sm.registerListener(this, acc, SensorManager.SENSOR_DELAY_NORMAL, 300000);
         } else if (!active && listening) {
             listening = false;
             sm.unregisterListener(this);
@@ -90,8 +90,8 @@ public class BruService extends Service implements SensorEventListener {
     @Override public void onSensorChanged(SensorEvent e) {
         float x = Math.abs(e.values[0]), y = Math.abs(e.values[1]);
         long now = e.timestamp / 1000000L;
-        boolean land = x > 6.5f && y < 4.5f;
-        boolean port = y > 6.5f && x < 4.5f;
+        boolean land = x > 4.5f && x > 1.5f * y;
+        boolean port = y > 4.5f && y > 1.5f * x;
         if (port) {
             since = 0;
             armed = true;
@@ -101,8 +101,8 @@ public class BruService extends Service implements SensorEventListener {
             }
         } else if (land && armed) {
             if (since == 0) since = now;
-            else if (now - since > 700) { armed = false; since = 0; show(); }
-        } else if (!land) {
+            else if (now - since > 400) { armed = false; since = 0; show(); }
+        } else if (!land) { armed = true;
             since = 0;
         }
     }
