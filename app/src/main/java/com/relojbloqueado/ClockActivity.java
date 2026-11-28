@@ -36,6 +36,7 @@ public class ClockActivity extends Activity {
                 | WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         v = new ClockView(this);
         v.setOnClickListener(x -> finish());
+        registerReceiver(new android.content.BroadcastReceiver() { public void onReceive(android.content.Context c, android.content.Intent i) { finish(); } }, new android.content.IntentFilter("com.relojbloqueado.CLOSE"));
         setContentView(v);
         makeTick();
     }

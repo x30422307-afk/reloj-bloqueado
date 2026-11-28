@@ -84,7 +84,7 @@ public class MainActivity extends Activity {
         t.cb = () -> {
             sp.edit().putBoolean("on", t.on).apply();
             s.setText(t.on ? "Activado" : "Desactivado");
-            if (t.on) askPerm();
+            if (t.on) askPerm(); BruService.toggle(this, t.on);
         };
 
         Button test = new Button(this);
@@ -92,7 +92,7 @@ public class MainActivity extends Activity {
         test.setOnClickListener(v -> startActivity(new Intent(this, ClockActivity.class)));
         l.addView(test);
 
-        setContentView(l);
+        setContentView(l); if (t.on) BruService.toggle(this, true);
     }
 
     void askPerm() {
